@@ -1,0 +1,128 @@
+2026-05-16 15:56:57,462  INFO  File logging enabled → bot.log
+2026-05-16 15:57:50,238  INFO  File logging enabled → bot.log
+2026-05-16 15:57:50,241  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 15:57:50,242  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 15:57:50,242  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 15:57:56,763  INFO  Incoming payload received
+2026-05-16 15:57:56,763  INFO  Message from 919168921472: hi
+2026-05-16 15:58:01,060  ERROR  WhatsApp send failed: 401  body={"error":{"message":"Authentication Error","code":190,"type":"OAuthException","fbtrace_id":"AU4vQN2bWnt1uUYU9xOJhR9"}}
+2026-05-16 15:59:33,301  INFO  File logging enabled → bot.log
+2026-05-16 15:59:33,305  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 15:59:33,306  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 15:59:33,306  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 15:59:43,546  INFO  Incoming payload received
+2026-05-16 15:59:43,546  INFO  Message from 919168921472: hi
+2026-05-16 15:59:48,653  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 15:59:49,813  INFO  Incoming payload received
+2026-05-16 15:59:49,943  INFO  Incoming payload received
+2026-05-16 15:59:50,028  INFO  Incoming payload received
+2026-05-16 16:01:13,244  INFO  Incoming payload received
+2026-05-16 16:01:13,244  INFO  Message from 919168921472: My name is Fazle Hasan and I have business of real state which service is best for me
+2026-05-16 16:01:18,099  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 16:01:19,174  INFO  Incoming payload received
+2026-05-16 16:01:19,681  INFO  Incoming payload received
+2026-05-16 16:01:19,793  INFO  Incoming payload received
+2026-05-16 16:02:03,377  INFO  Incoming payload received
+2026-05-16 16:02:03,377  INFO  Message from 919168921472: yes i want  Voice Agent
+2026-05-16 16:02:09,451  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 16:02:10,567  INFO  Incoming payload received
+2026-05-16 16:02:10,599  INFO  Incoming payload received
+2026-05-16 16:02:10,945  INFO  Incoming payload received
+2026-05-16 16:06:55,267  INFO  Incoming payload received
+2026-05-16 16:06:55,267  INFO  Message from 919168921472: i want ai calling agents for talking as a sales person for our mumbai central project
+2026-05-16 16:07:00,394  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 16:07:01,660  INFO  Incoming payload received
+2026-05-16 16:07:01,829  INFO  Incoming payload received
+2026-05-16 16:07:01,957  INFO  Incoming payload received
+2026-05-16 16:09:44,045  INFO  File logging enabled → bot.log
+2026-05-16 16:09:44,049  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 16:09:44,049  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 16:09:44,049  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 16:09:44,811  INFO  Incoming payload received
+2026-05-16 16:09:44,811  INFO  Message from 919168921472: my whatsapp number
+2026-05-16 16:10:03,181  INFO  Lead saved for 919168921472: Fazle Hasan
+2026-05-16 16:10:03,389  INFO  User profile updated: 919168921472 (name=Fazle Hasan, business=Real Estate (Mumbai Central Project))
+2026-05-16 16:10:03,390  INFO  Lead auto-captured for 919168921472
+2026-05-16 16:10:04,945  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 16:10:05,814  INFO  Incoming payload received
+2026-05-16 16:10:06,262  INFO  Incoming payload received
+2026-05-16 16:10:18,778  INFO  Incoming payload received
+2026-05-16 16:10:40,858  INFO  Incoming payload received
+2026-05-16 16:10:40,858  INFO  Message from 919168921472: yes
+2026-05-16 16:11:06,183  INFO  Incoming payload received
+2026-05-16 16:11:06,183  INFO  Duplicate message ignored: wamid.HBgMOTE5MTY4OTIxNDcyFQIAEhgWM0VCMEUzOTA3OTA2OUE4QkI0OUZCNgA=
+2026-05-16 16:11:15,660  INFO  Message sent to 919168921472 (status: 200)
+2026-05-16 16:11:16,643  INFO  Incoming payload received
+2026-05-16 16:11:16,983  INFO  Incoming payload received
+2026-05-16 16:11:55,482  INFO  Incoming payload received
+2026-05-16 18:32:56,215  INFO  File logging enabled → bot.log
+2026-05-16 18:32:56,221  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 18:32:56,222  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 18:32:56,222  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 18:37:36,288  INFO  File logging enabled → bot.log
+2026-05-16 18:37:36,293  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 18:37:36,293  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 18:37:36,293  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 18:43:32,776  INFO  Incoming payload received
+2026-05-16 18:43:32,780  INFO  Incoming payload received
+2026-05-16 18:43:36,369  INFO  Incoming payload received
+2026-05-16 18:43:40,987  INFO  Incoming payload received
+2026-05-16 18:43:40,987  INFO  Message from 917021742738: hi
+2026-05-16 18:43:42,474  INFO  New user created: 917021742738
+2026-05-16 18:43:42,904  INFO  New chat session created for 917021742738: d530cf15-cc53-4c29-9cb2-7e83dc9d5c85
+2026-05-16 18:44:02,230  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:44:03,122  INFO  Incoming payload received
+2026-05-16 18:44:03,797  INFO  Incoming payload received
+2026-05-16 18:44:03,865  INFO  Incoming payload received
+2026-05-16 18:44:55,159  INFO  Incoming payload received
+2026-05-16 18:44:55,159  INFO  Message from 917021742738: my name is inayat and i sell cars
+2026-05-16 18:45:21,262  INFO  Incoming payload received
+2026-05-16 18:45:21,262  INFO  Duplicate message ignored: wamid.HBgMOTE3MDIxNzQyNzM4FQIAEhgWM0VCMDM0NzcyRkQxREI0MDE4QTZDOQA=
+2026-05-16 18:45:23,557  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:45:24,899  INFO  Incoming payload received
+2026-05-16 18:45:25,404  INFO  Incoming payload received
+2026-05-16 18:45:29,960  INFO  Incoming payload received
+2026-05-16 18:46:15,642  INFO  Incoming payload received
+2026-05-16 18:46:15,642  INFO  Message from 917021742738: I am looking for ai chatbot services
+2026-05-16 18:46:40,732  INFO  Incoming payload received
+2026-05-16 18:46:40,735  INFO  Duplicate message ignored: wamid.HBgMOTE3MDIxNzQyNzM4FQIAEhgWM0VCMENCREI1QjA0QzY1M0IxMjAwNQA=
+2026-05-16 18:46:46,202  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:46:47,041  INFO  Incoming payload received
+2026-05-16 18:46:47,747  INFO  Incoming payload received
+2026-05-16 18:46:47,948  INFO  Incoming payload received
+2026-05-16 18:47:56,337  INFO  Incoming payload received
+2026-05-16 18:47:56,337  INFO  Message from 917021742738: yes
+2026-05-16 18:48:21,032  INFO  Lead saved for 917021742738: Inayat
+2026-05-16 18:48:21,197  INFO  User profile updated: 917021742738 (name=Inayat, business=Car dealership)
+2026-05-16 18:48:21,197  INFO  Lead auto-captured for 917021742738
+2026-05-16 18:48:21,748  INFO  Incoming payload received
+2026-05-16 18:48:21,748  INFO  Duplicate message ignored: wamid.HBgMOTE3MDIxNzQyNzM4FQIAEhgWM0VCMEREQ0QzODQzQTU4MjJENzNERgA=
+2026-05-16 18:48:22,272  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:48:23,359  INFO  Incoming payload received
+2026-05-16 18:48:23,617  INFO  Incoming payload received
+2026-05-16 18:48:27,104  INFO  Incoming payload received
+2026-05-16 18:48:45,108  INFO  Incoming payload received
+2026-05-16 18:48:45,108  INFO  Message from 917021742738: no thanks
+2026-05-16 18:49:08,752  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:49:09,885  INFO  Incoming payload received
+2026-05-16 18:49:09,922  INFO  Incoming payload received
+2026-05-16 18:50:01,910  INFO  Incoming payload received
+2026-05-16 18:53:55,658  INFO  File logging enabled → bot.log
+2026-05-16 18:53:55,663  INFO  Starting Talnexa Consultant Bot on port 5000
+2026-05-16 18:53:55,663  INFO  Webhook URL: https://your-subdomain.ngrok-free.app/webhook
+2026-05-16 18:53:55,664  INFO  Model: gemini-3.1-flash-lite | DB: Supabase
+2026-05-16 18:54:06,352  INFO  Incoming payload received
+2026-05-16 18:54:06,352  INFO  Message from 917021742738: hi
+2026-05-16 18:54:22,828  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:54:23,959  INFO  Incoming payload received
+2026-05-16 18:54:24,157  INFO  Incoming payload received
+2026-05-16 18:54:29,185  INFO  Incoming payload received
+2026-05-16 18:54:57,715  INFO  Incoming payload received
+2026-05-16 18:54:57,716  INFO  Message from 917021742738: new chat
+2026-05-16 18:54:59,075  INFO  All previous sessions deactivated for 917021742738
+2026-05-16 18:54:59,382  INFO  New chat session created for 917021742738: 98ca5efa-5248-42ba-8e1d-53a0ad47efb2
+2026-05-16 18:55:01,083  INFO  Message sent to 917021742738 (status: 200)
+2026-05-16 18:55:01,086  INFO  Sent cached welcome message to 917021742738
+2026-05-16 18:55:02,242  INFO  Incoming payload received
+2026-05-16 18:55:02,638  INFO  Incoming payload received
+2026-05-16 18:55:11,482  INFO  Incoming payload received
