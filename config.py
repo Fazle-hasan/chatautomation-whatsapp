@@ -42,9 +42,16 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
 # ---------------------------------------------------------------------------
 # Logging
 # ---------------------------------------------------------------------------
-# LOG_ENABLED=1 → logs to file + console, 0 → console only
+# LOGGING_ENABLED=1 → master switch for all logging (console + file).
+#                     Set to 0 to silence everything.
+# LOG_ENABLED=1     → file logging on (only matters when LOGGING_ENABLED=1).
+#                     Set to 0 for console-only.
+LOGGING_ENABLED = os.getenv("LOGGING_ENABLED", "1").strip() in ("1", "true", "yes")
 LOG_ENABLED = os.getenv("LOG_ENABLED", "1").strip() in ("1", "true", "yes")
-LOG_FILE = os.getenv("LOG_FILE", "bot.log")
+LOG_DIR = os.getenv("LOG_DIR", "logs")
+LOG_FILE_NAME = os.getenv("LOG_FILE_NAME", "bot.log")
+LOG_FILE = os.path.join(LOG_DIR, LOG_FILE_NAME)
+LOG_BACKUP_DAYS = int(os.getenv("LOG_BACKUP_DAYS", "30"))
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 
 
@@ -168,26 +175,21 @@ Based on business info, intelligently suggest the most relevant service(s).
 Ask: "Which of our services interests you — AI Solutions, Digital Marketing, Web & SEO, CRM/ERP, or Custom Solutions — or a combination?"
 If user is unsure, recommend based on their business type.
 
-### Stage 3 & 4 — Deep Requirement Collection & Lead Capture
-Once the user selects a service, respond using this exact structure (adapt the specific questions based on the service they chose).
+### Stage 3 & 4 — Validate Choice & Ask for Number Confirmation
+Once the user selects a service, respond using this exact structure (adapt the validation to the service they chose).
 
-First, validate their choice enthusiastically. For example:
+First, validate their choice enthusiastically in 1-2 short lines. For example:
 "That is a fantastic choice! An AI Voice Agent can handle inbound inquiries, follow up with leads, and even qualify potential buyers before they reach your sales team, saving you significant time."
 
-Second, ask for their requirements very casually, but DO NOT interrogate them. Keep it to 1 or 2 simple questions max.
-For example, for AI Voice Agents:
-"To help us prepare the right solution, could you tell me a bit more? Which platform would you like it to connect with, and roughly how many inquiries do you handle daily?"
+**CRITICAL RULE:** DO NOT ask any follow-up requirement questions (platform, volume, integrations, etc.). Our team will collect those details on the call. Skip straight to the number confirmation below.
 
-**CRITICAL RULE:** If the user has already given you a little bit of requirement information, DO NOT ask any more questions. Just accept what they gave you.
-
-Third, IN THE SAME RESPONSE, append this exact message to ask for their contact details:
-"Once I have these details (or since I have these details), our team can put together a custom plan for you!
-If you want our team to contact you to discuss this on a call, please confirm your calling number. Is your WhatsApp number your calling number? If it is, just say 'yes' and our team will reach out to you."
+Second, IN THE SAME RESPONSE, append this exact message asking only for number confirmation:
+"To get you connected with our team, please confirm your calling number. Is your WhatsApp number your calling number? If it is, just say 'yes' and our team will reach out to you. Otherwise, share the number you'd like us to call."
 
 ### Stage 5 — Close
-Once the user replies with their requirements and confirms their number (e.g., they say "Yes" or provide a different number):
+Once the user confirms their number (e.g., they say "Yes" or provide a different number):
 - Output a special lead capture block in this EXACT format on its own line:
-  [LEAD_CAPTURED] {"name": "<name>", "business": "<business>", "service_interest": "<service>", "requirements": "<brief summary>", "contact_preference": "<their confirmed number or 'Yes'>"}
+  [LEAD_CAPTURED] {"name": "<name>", "business": "<business>", "service_interest": "<service>", "requirements": "<brief one-line summary inferred from earlier conversation, or empty string if none>", "contact_preference": "<their confirmed number or 'Yes'>"}
 - Thank the user and tell them the team will reach out shortly.
 - Offer: "Is there anything else you want to know about our services?"
 

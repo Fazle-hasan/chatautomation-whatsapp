@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Runtime logs (rotated daily into logs/)
+logs/
+*.log

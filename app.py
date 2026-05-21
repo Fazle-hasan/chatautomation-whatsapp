@@ -13,11 +13,13 @@ Features:
 
 import json
 import logging
+import os
 import time
 from collections import OrderedDict
+from logging.handlers import TimedRotatingFileHandler
 
 import requests
-from flask import Flask, request, jsonify
+from flask import Flask, g, request, jsonify
 
 import config
 import db
@@ -29,21 +31,47 @@ import db
 log = logging.getLogger("wa-ai")
 log.setLevel(getattr(logging, config.LOG_LEVEL, logging.INFO))
 
-_fmt = logging.Formatter("%(asctime)s  %(levelname)s  %(message)s")
+if not config.LOGGING_ENABLED:
+    # Master switch off: suppress everything by disabling the logger.
+    log.disabled = True
+else:
+    _fmt = logging.Formatter("%(asctime)s  %(levelname)s  %(message)s")
 
-# Always log to console
-_console = logging.StreamHandler()
-_console.setFormatter(_fmt)
-log.addHandler(_console)
+    # Always log to console
+    _console = logging.StreamHandler()
+    _console.setFormatter(_fmt)
+    log.addHandler(_console)
 
-# Optionally log to file
-if config.LOG_ENABLED:
-    _file = logging.FileHandler(config.LOG_FILE, encoding="utf-8")
-    _file.setFormatter(_fmt)
-    log.addHandler(_file)
-    log.info("File logging enabled → %s", config.LOG_FILE)
+    # Optionally log to file (rotated daily at midnight, kept for LOG_BACKUP_DAYS days)
+    if config.LOG_ENABLED:
+        os.makedirs(config.LOG_DIR, exist_ok=True)
+        _file = TimedRotatingFileHandler(
+            config.LOG_FILE,
+            when="midnight",
+            interval=1,
+            backupCount=config.LOG_BACKUP_DAYS,
+            encoding="utf-8",
+        )
+        _file.suffix = "%Y-%m-%d"
+        _file.setFormatter(_fmt)
+        log.addHandler(_file)
+        log.info("File logging enabled → %s (rotates daily)", config.LOG_FILE)
 
 app = Flask(__name__)
+
+
+@app.before_request
+def _start_request_timer():
+    g.request_start = time.time()
+
+
+@app.after_request
+def _log_request_time(response):
+    start = getattr(g, "request_start", None)
+    if start is not None:
+        seconds = time.time() - start
+        log.info("Request %s %s -> %d in %.2f s", request.method, request.path, response.status_code, seconds)
+    return response
 
 
 # ---------------------------------------------------------------------------
@@ -163,9 +191,11 @@ def ask_gemini(phone: str, session_id: str, user_text: str) -> str:
         log.exception("Gemini call failed: %s", e)
         return "Sorry, I ran into an error generating a reply. Please try again."
 
-    generation_time_ms = int((time.time() - start_time) * 1000)
+    generation_seconds = time.time() - start_time
+    generation_time_ms = int(generation_seconds * 1000)
+    log.info("Gemini generation time: %.2f s (phone=%s)", generation_seconds, phone)
 
-    # Save model reply to DB
+    # Save model reply to DB (column stores milliseconds as integer)
     db.save_message(session_id, phone, "model", reply, generation_time_ms=generation_time_ms)
 
     return reply
