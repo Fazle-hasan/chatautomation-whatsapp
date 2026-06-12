@@ -293,18 +293,19 @@ def incoming():
         # Ensure user exists in DB
         db.get_or_create_user(sender)
 
-        # Check for active session or "new chat" request
+        # Handle "new chat" / close chat requests first
+        if _is_new_chat_request(user_text):
+            db.end_session(sender)
+            send_whatsapp_message(sender, "Thank you!")
+            return jsonify(status="chat_closed"), 200
+
+        # Check for active session
         session_id = db.get_active_session(sender)
         is_new_session = False
 
         if not session_id:
             # Brand new user or their previous session was deactivated
             session_id = db.create_session(sender)
-            is_new_session = True
-
-        if _is_new_chat_request(user_text):
-            # User explicitly requested a reset
-            session_id = db.start_new_session(sender)
             is_new_session = True
 
         # FAST PATH: Cached Welcome Message

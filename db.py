@@ -86,17 +86,19 @@ def create_session(phone: str) -> str:
     return session_id
 
 
-def start_new_session(phone: str) -> str:
-    """
-    Deactivate all existing sessions for this user and create a fresh one.
-    Called when user sends 'new chat', 'restart', etc.
-    """
-    # Deactivate all active sessions
+def end_session(phone: str) -> None:
+    """Deactivate all existing sessions for this user."""
     _supabase.table("chat_sessions").update(
         {"is_active": False}
     ).eq("phone_number", phone).eq("is_active", True).execute()
-
     log.info("All previous sessions deactivated for %s", phone)
+
+
+def start_new_session(phone: str) -> str:
+    """
+    Deactivate all existing sessions for this user and create a fresh one.
+    """
+    end_session(phone)
     return create_session(phone)
 
 

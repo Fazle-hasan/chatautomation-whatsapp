@@ -7,3 +7,4 @@ venv/
 # Runtime logs (rotated daily into logs/)
 logs/
 *.log
+bot.log

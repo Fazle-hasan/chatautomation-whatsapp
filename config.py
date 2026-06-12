@@ -7,7 +7,7 @@ or point Meta's webhook at a new ngrok tunnel.
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 
 # ---------------------------------------------------------------------------
